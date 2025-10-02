@@ -1,20 +1,45 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import ListaPetsScreen from './screens/ListaPetsScreen';
+import DetalhesPetScreen from './screens/DetalhesPetScreen';
+
+const Stack = createStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <NavigationContainer>
       <StatusBar style="auto" />
-    </View>
+      <Stack.Navigator
+        initialRouteName="ListaPets"
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: '#2c3e50',
+          },
+          headerTintColor: '#fff',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+          },
+        }}
+      >
+        <Stack.Screen
+          name="ListaPets"
+          component={ListaPetsScreen}
+          options={{
+            headerShown: false, // Esconde o header na tela de lista
+          }}
+        />
+        <Stack.Screen
+          name="DetalhesPet"
+          component={DetalhesPetScreen}
+          options={({ route }) => ({
+            title: route.params.pet.nome,
+            headerShown: false, // Esconde o header na tela de detalhes (usando botão customizado)
+          })}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
